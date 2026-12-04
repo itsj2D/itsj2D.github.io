@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gardien, votre Mac sous bonne garde</title>
+<meta name="description" content="Gardien surveille le processeur, la mémoire, le stockage et la température de votre Mac, et freine les programmes trop gourmands. Depuis la barre des menus. Gratuit, par itsj2D.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://itsj2d.github.io/gardien/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gardien">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://itsj2d.github.io/gardien/">
+<meta property="og:title" content="Gardien, votre Mac sous bonne garde">
+<meta property="og:description" content="Surveille le processeur, la mémoire, le stockage et la température de votre Mac, et freine les programmes trop gourmands. Depuis la barre des menus.">
+<meta property="og:image" content="https://itsj2d.github.io/gardien/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le logo de Gardien, un compteur vert, orange et rouge, et la phrase : Votre Mac, sous bonne garde.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+
+<!-- Icônes dessinées (aucun emoji) -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-barre" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1.6"/><rect x="11" y="11" width="10" height="9.5" rx="2"/><path d="M13.5 14.5h5M13.5 17.5h3.5"/></symbol>
+    <symbol id="i-fenetre" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M9 9v10.5"/></symbol>
+    <symbol id="i-frein" viewBox="0 0 24 24"><path d="M4.5 17a7.5 7.5 0 1 1 15 0"/><path d="m12 17-4-4.5"/><circle cx="12" cy="17" r="1.3"/></symbol>
+    <symbol id="i-limites" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-disque" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V5h5v2M6 7l1 12.3A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.7L18 7M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-ventilateur" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c-.4-3.3.6-6.4 3.2-6.4 2.1 0 3 1.9 2 3.4-1 1.5-3 2.5-5.2 3"/><path transform="rotate(120 12 12)" d="M12 10.4c-.4-3.3.6-6.4 3.2-6.4 2.1 0 3 1.9 2 3.4-1 1.5-3 2.5-5.2 3"/><path transform="rotate(240 12 12)" d="M12 10.4c-.4-3.3.6-6.4 3.2-6.4 2.1 0 3 1.9 2 3.4-1 1.5-3 2.5-5.2 3"/></symbol>
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 3 19 6v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-sceau" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="6"/><path d="m9.4 9.6 1.8 1.8 3.4-3.4M9 15l-1 6.5 4-2 4 2-1-6.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></symbol>
+    <symbol id="i-copier" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-partager" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+    <symbol id="i-coche" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5V16H4V6.5A1.5 1.5 0 0 1 5.5 5zM2.5 19h19"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+    <symbol id="i-signaler" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10.5v4M12 17.2v.3"/></symbol>
+    <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  </defs>
+</svg>
+
+<a class="aller-au-contenu" href="#contenu">Aller au contenu</a>
+
+<header class="entete-site">
+  <div class="largeur entete-site__barre">
+    <a class="marque" href="#haut" aria-label="Gardien, haut de la page">
+      <img src="assets/logo.svg" width="30" height="30" alt="">
+      <span>Gardien</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#installation">Installation</a>
+      <a href="#authenticite">Authenticité</a>
+    </nav>
+    <a class="bouton bouton--petit" href="https://github.com/itsj2D/gardien/releases" data-pkg>
+      <svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger
+    </a>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- 1. En-tête -->
+  <section class="heros" id="haut">
+    <div class="largeur heros__texte">
+      <img class="heros__logo" src="assets/logo.svg" width="112" height="112" alt="Logo de Gardien : un compteur vert, orange et rouge">
+      <p class="surtitre">Pour macOS 14 et plus · Mac Intel et puce Apple</p>
+      <h1>Votre Mac,<br> sous bonne garde.</h1>
+      <p class="chapeau">Gardien surveille le processeur, la mémoire, le stockage et la température de votre Mac, et freine les programmes trop gourmands. Depuis la barre des menus.</p>
+
+      <div class="appel">
+        <div class="appel__mac">
+          <a class="bouton bouton--grand" href="https://github.com/itsj2D/gardien/releases" data-pkg>
+            <svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger pour Mac
+          </a>
+          <p class="appel__infos">
+            <span>Gratuit</span>
+            <span data-version></span>
+            <span class="etiquette" data-preliminaire hidden>Version préliminaire</span>
+            <span data-taille></span>
+            <a href="https://github.com/itsj2D/gardien/releases" data-sha>Empreinte SHA-256</a>
+          </p>
+        </div>
+
+        <div class="appel__ailleurs" hidden>
+          <p class="appel__ailleurs-titre"><svg class="icone" aria-hidden="true"><use href="#i-mac"/></svg>Gardien est une app pour Mac</p>
+          <p class="appel__ailleurs-texte">Gardez le lien pour l'ouvrir sur votre Mac.</p>
+          <div class="appel__boutons">
+            <button class="bouton bouton--grand" type="button" data-partager hidden>
+              <svg class="icone" aria-hidden="true"><use href="#i-partager"/></svg>Partager le lien
+            </button>
+            <button class="bouton bouton--grand bouton--second" type="button" data-copier-lien>
+              <svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg><span>Copier le lien</span>
+            </button>
+          </div>
+          <p class="appel__infos"><a href="https://github.com/itsj2D/gardien/releases" data-pkg>Télécharger quand même</a> <span data-version></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="largeur heros__visuel">
+      <div class="lueur" aria-hidden="true"></div>
+      <figure class="fenetre">
+        <div class="fenetre__titre" aria-hidden="true"><i></i><i></i><i></i><span>Gardien</span></div>
+        <img src="assets/captures/perf.webp" width="1760" height="1171" fetchpriority="high" alt="La fenêtre de Gardien, page Performances : processeur à 4 %, mémoire 12,2 Go sur 16, température 72 degrés, ventilateurs, stockage, et une alerte « Votre disque se remplit ».">
+      </figure>
+      <figure class="menu-flottant" aria-label="L'icône de Gardien dans la barre des menus, avec le haut de son menu">
+        <div class="menu-flottant__barre"><img src="assets/captures/icone-normale.png" width="117" height="30" alt="Icône de Gardien : CPU 22 %, RAM 76 %, avec l'historique du processeur"></div>
+        <div class="menu-flottant__panneau"><img src="assets/captures/menu.webp" width="370" height="112" alt="Le haut du menu : processeur 22 %, température 72 degrés, mémoire 76 %, stockage 28,4 Go libres."></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Captures d'écran -->
+  <section class="section" id="apercu" aria-labelledby="titre-apercu">
+    <div class="largeur">
+      <header class="section__entete">
+        <p class="surtitre">Aperçu</p>
+        <h2 id="titre-apercu">Tout votre Mac, dans une seule fenêtre.</h2>
+      </header>
+
+      <div class="onglets" role="tablist" aria-label="Pages de Gardien">
+        <button role="tab" id="o-perf" aria-controls="p-perf" aria-selected="true">Performances</button>
+        <button role="tab" id="o-proc" aria-controls="p-proc" aria-selected="false" tabindex="-1">Processus</button>
+        <button role="tab" id="o-disque" aria-controls="p-disque" aria-selected="false" tabindex="-1">Stockage</button>
+        <button role="tab" id="o-limiter" aria-controls="p-limiter" aria-selected="false" tabindex="-1">Limiter une app</button>
+      </div>
+
+      <div class="galerie">
+        <figure class="galerie__page" role="tabpanel" id="p-perf" aria-labelledby="o-perf">
+          <div class="fenetre"><div class="fenetre__titre" aria-hidden="true"><i></i><i></i><i></i><span>Performances</span></div>
+            <img src="assets/captures/perf.webp" width="1760" height="1171" loading="lazy" alt="Page Performances : processeur, mémoire, température, ventilateurs et stockage.">
+          </div>
+          <figcaption>Processeur, mémoire, température, ventilateurs et stockage d'un coup d'œil : maintenant, sur une heure ou sur 24 heures.</figcaption>
+        </figure>
+        <figure class="galerie__page" role="tabpanel" id="p-proc" aria-labelledby="o-proc">
+          <div class="fenetre"><div class="fenetre__titre" aria-hidden="true"><i></i><i></i><i></i><span>Processus</span></div>
+            <img src="assets/captures/proc.webp" width="1760" height="1104" loading="lazy" alt="Page Processus : l'activité du processeur sur les dernières minutes et les applications ouvertes, regroupées par app.">
+          </div>
+          <figcaption>Les programmes regroupés par app, avec la dernière heure. Gardien indique ce qu'il protège et ce qui ne sert à rien.</figcaption>
+        </figure>
+        <figure class="galerie__page" role="tabpanel" id="p-disque" aria-labelledby="o-disque">
+          <div class="fenetre"><div class="fenetre__titre" aria-hidden="true"><i></i><i></i><i></i><span>Stockage</span></div>
+            <img src="assets/captures/disque.webp" width="1760" height="888" loading="lazy" alt="Page Stockage : ce qui occupe le disque, par catégorie, et des recommandations pour libérer de la place.">
+          </div>
+          <figcaption>Ce qui occupe votre disque, et comment libérer de la place. Rien n'est supprimé sans votre accord.</figcaption>
+        </figure>
+        <figure class="galerie__page" role="tabpanel" id="p-limiter" aria-labelledby="o-limiter">
+          <div class="fenetre fenetre--feuille"><div class="fenetre__titre" aria-hidden="true"><i></i><i></i><i></i><span>Limiter</span></div>
+            <img src="assets/captures/limiter.webp" width="1120" height="1240" loading="lazy" alt="Fenêtre « Limiter Terminal » : priorité basse, plafond de processeur à 50 %, et surveillance de la mémoire au-delà de 4 Go.">
+          </div>
+          <figcaption>Une app trop gourmande ? Donnez-lui une priorité basse, un plafond de processeur ou un seuil de mémoire.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Fonctions -->
+  <section class="section" id="fonctions" aria-labelledby="titre-fonctions">
+    <div class="largeur">
+      <header class="section__entete">
+        <p class="surtitre">Fonctions</p>
+        <h2 id="titre-fonctions">Il surveille. Il freine. Il vous demande.</h2>
+      </header>
+
+      <div class="cartes">
+        <article class="carte carte--large apparait">
+          <div class="carte__texte">
+            <span class="pastille pastille--vert"><svg class="icone" aria-hidden="true"><use href="#i-barre"/></svg></span>
+            <h3>Une icône dans la barre des menus</h3>
+            <p>Processeur et mémoire l'un au-dessus de l'autre, verts quand tout va bien, rouges quand c'est saturé, avec l'historique récent du processeur. Le menu montre aussi la température et le stockage, et permet d'agir tout de suite.</p>
+          </div>
+          <ul class="etats" aria-label="Les états de l'icône">
+            <li><img src="assets/captures/icone-normale.png" width="117" height="30" alt="" loading="lazy"><span>En temps normal</span></li>
+            <li><img src="assets/captures/icone-alerte.png" width="130" height="30" alt="" loading="lazy"><span>Une alerte en cours</span></li>
+            <li><img src="assets/captures/icone-pause.png" width="130" height="30" alt="" loading="lazy"><span>Gardien en pause</span></li>
+            <li><img src="assets/captures/icone-temperature.png" width="150" height="30" alt="" loading="lazy"><span>Avec la température</span></li>
+          </ul>
+        </article>
+
+        <article class="carte apparait">
+          <span class="pastille pastille--bleu"><svg class="icone" aria-hidden="true"><use href="#i-fenetre"/></svg></span>
+          <h3>Un gestionnaire complet</h3>
+          <p>Processus par app avec la dernière heure, Performances, Stockage, Ports (voir et libérer un port) et le Journal de tout ce que Gardien a fait.</p>
+        </article>
+
+        <article class="carte apparait">
+          <span class="pastille pastille--orange"><svg class="icone" aria-hidden="true"><use href="#i-frein"/></svg></span>
+          <h3>Des freins automatiques</h3>
+          <p>Du plus doux au plus fort : passer un programme en arrière-plan, le ralentir, plafonner son processeur, et proposer de fermer ce qui sature la mémoire.</p>
+        </article>
+
+        <article class="carte apparait">
+          <span class="pastille pastille--violet"><svg class="icone" aria-hidden="true"><use href="#i-limites"/></svg></span>
+          <h3>Des limites par app</h3>
+          <p>Priorité basse, plafond de processeur, seuil de mémoire : au-delà, Gardien vous prévient ou ferme l'app proprement.</p>
+        </article>
+
+        <article class="carte apparait">
+          <span class="pastille pastille--rouge"><svg class="icone" aria-hidden="true"><use href="#i-disque"/></svg></span>
+          <h3>Le nettoyage du disque</h3>
+          <p>Caches, restes de mises à jour, installations inachevées, Corbeille et fichiers les plus lourds de votre dossier. Gardien ferme puis rouvre les apps qui utilisent encore les fichiers.</p>
+        </article>
+
+        <article class="carte apparait">
+          <span class="pastille pastille--cyan"><svg class="icone" aria-hidden="true"><use href="#i-ventilateur"/></svg></span>
+          <h3>Les ventilateurs</h3>
+          <p>Réglez leur vitesse minimale pour garder le Mac au frais. Sur un Mac sans ventilateur, la fonction n'apparaît pas.</p>
+          <p class="carte__note">Testé sur Mac Intel, expérimental sur puce Apple.</p>
+        </article>
+
+        <article class="carte apparait">
+          <span class="pastille pastille--gris"><svg class="icone" aria-hidden="true"><use href="#i-cloche"/></svg></span>
+          <h3>Des notifications</h3>
+          <p>Gardien vous prévient quand il agit, à son nom. Un clic sur la notification ouvre le Journal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Ce que Gardien ne fait jamais -->
+  <section class="section section--sombre" id="jamais" aria-labelledby="titre-jamais">
+    <div class="largeur">
+      <header class="section__entete">
+        <p class="surtitre">Vos règles d'abord</p>
+        <h2 id="titre-jamais">Ce que Gardien ne fait jamais.</h2>
+      </header>
+      <ul class="jamais">
+        <li class="apparait">
+          <svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg>
+          <div><h3>Toucher aux processus de macOS</h3><p>Ils sont toujours protégés. Vous pouvez aussi protéger vos propres apps.</p></div>
+        </li>
+        <li class="apparait">
+          <svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg>
+          <div><h3>Supprimer sans vous demander</h3><p>Supprimer définitivement ou mettre à la Corbeille : vous choisissez à chaque fois. Les fichiers de macOS ne sont jamais proposés.</p></div>
+        </li>
+        <li class="apparait">
+          <svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg>
+          <div><h3>Forcer la fermeture d'une app</h3><p>Quand il faut fermer une app, Gardien la ferme proprement : elle peut vous proposer d'enregistrer.</p></div>
+        </li>
+        <li class="apparait">
+          <svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg>
+          <div><h3>Régler les ventilateurs sans votre mot de passe</h3><p>Le programme d'aide des ventilateurs n'est installé qu'avec votre mot de passe administrateur, et seulement si sa signature est intacte.</p></div>
+        </li>
+        <li class="apparait">
+          <svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg>
+          <div><h3>Envoyer quoi que ce soit sur Internet</h3><p>Pas de compte, pas de statistiques, aucune connexion. Tout ce que Gardien mesure reste sur votre Mac.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Installation -->
+  <section class="section" id="installation" aria-labelledby="titre-installation">
+    <div class="largeur largeur--etroite">
+      <header class="section__entete">
+        <p class="surtitre">Installation</p>
+        <h2 id="titre-installation">Installé en trois étapes.</h2>
+      </header>
+      <ol class="etapes">
+        <li class="apparait">
+          <h3>Téléchargez le paquet</h3>
+          <p><a href="https://github.com/itsj2D/gardien/releases" data-pkg><span data-nom-pkg>Gardien-X.Y.Z.pkg</span></a> et son empreinte <a href="https://github.com/itsj2D/gardien/releases" data-sha><span data-nom-sha>Gardien-X.Y.Z.pkg.sha256</span></a>, dans le même dossier.</p>
+        </li>
+        <li class="apparait">
+          <h3>Vérifiez-le</h3>
+          <p>Dans le Terminal, depuis le dossier des téléchargements. La réponse doit être <strong>OK</strong>.</p>
+          <div class="code"><code>cd ~/Downloads && shasum -a 256 -c Gardien-*.pkg.sha256</code><button class="code__copier" type="button" aria-label="Copier la commande"><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg></button></div>
+        </li>
+        <li class="apparait">
+          <h3>Ouvrez le paquet</h3>
+          <p>Gardien est signé par itsj2D, mais il n'est pas certifié par Apple, car la certification demande un abonnement développeur payant. Si macOS refuse de l'ouvrir, allez dans <strong>Réglages Système › Confidentialité et sécurité</strong>, puis cliquez sur <strong>Ouvrir quand même</strong>.</p>
+        </li>
+      </ol>
+      <p class="remarque">Gardien a besoin des outils de ligne de commande d'Apple, pour <code>python3</code>. S'ils manquent, l'installation s'arrête et indique quoi faire : <code>xcode-select --install</code>.</p>
+      <p class="remarque"><svg class="icone" aria-hidden="true"><use href="#i-signaler"/></svg>Un souci pendant l'installation ? <a href="https://github.com/itsj2D/gardien/issues">Signalez un problème</a>.</p>
+    </div>
+  </section>
+
+  <!-- 6. Authenticité -->
+  <section class="section section--teinte" id="authenticite" aria-labelledby="titre-authenticite">
+    <div class="largeur largeur--etroite">
+      <header class="section__entete">
+        <p class="surtitre">Authenticité</p>
+        <h2 id="titre-authenticite">Le vrai Gardien est signé itsj2D.</h2>
+        <p class="section__chapeau">Gardien vérifie lui-même sa signature et l'empreinte de son script, et vous prévient s'ils ont été modifiés. Le code source est public, pour que chacun puisse voir ce qu'il fait.</p>
+      </header>
+      <div class="empreinte apparait">
+        <div class="empreinte__tete"><svg class="icone" aria-hidden="true"><use href="#i-sceau"/></svg><span>Empreinte SHA-256 du certificat itsj2D</span></div>
+        <div class="code code--empreinte"><code>61:<wbr>C7:<wbr>A1:<wbr>75:<wbr>8E:<wbr>D5:<wbr>2F:<wbr>75:<wbr>88:<wbr>01:<wbr>17:<wbr>75:<wbr>B4:<wbr>C5:<wbr>BB:<wbr>85:<wbr>13:<wbr>B5:<wbr>5C:<wbr>7E:<wbr>C5:<wbr>E9:<wbr>AB:<wbr>17:<wbr>10:<wbr>E9:<wbr>5F:<wbr>FB:<wbr>72:<wbr>40:<wbr>F5:<wbr>12</code><button class="code__copier" type="button" aria-label="Copier l'empreinte"><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg></button></div>
+      </div>
+      <div class="deux-colonnes">
+        <div class="apparait">
+          <h3>Dans Gardien</h3>
+          <p>Paramètres › Général › À propos, ou menu de l'icône › À propos de Gardien.</p>
+        </div>
+        <div class="apparait">
+          <h3>Dans le Terminal</h3>
+          <div class="code"><code>codesign -dvv /Applications/Gardien.app</code><button class="code__copier" type="button" aria-label="Copier la commande"><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg></button></div>
+          <p class="petit">La ligne <code>Authority=itsj2D</code> doit apparaître. Ou plus simplement : <code>gardien version</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Pour le Terminal -->
+  <section class="section" id="terminal" aria-labelledby="titre-terminal">
+    <div class="largeur largeur--etroite">
+      <header class="section__entete">
+        <p class="surtitre">Pour le Terminal</p>
+        <h2 id="titre-terminal">Tout se pilote aussi d'un mot.</h2>
+      </header>
+      <div class="console apparait" role="region" aria-label="Commandes de Gardien">
+        <div class="console__titre" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+        <dl>
+          <div><dt>gardien statut</dt><dd>les plus gros consommateurs, maintenant</dd></div>
+          <div><dt>gardien journal</dt><dd>les dernières actions</dd></div>
+          <div><dt>gardien pause 30</dt><dd>pause de 30 minutes (<code>gardien reprendre</code> pour relancer)</dd></div>
+          <div><dt>gardien proteger NOM</dt><dd>ne jamais toucher à NOM</dd></div>
+          <div><dt>gardien ventilateurs auto</dt><dd>ventilateurs gérés par macOS</dd></div>
+          <div><dt>gardien version</dt><dd>version, auteur et signature</dd></div>
+          <div><dt>gardien aide</dt><dd>toutes les commandes</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Désinstaller -->
+  <section class="section section--compacte" id="desinstaller" aria-labelledby="titre-desinstaller">
+    <div class="largeur largeur--etroite">
+      <details class="depliant">
+        <summary><h2 id="titre-desinstaller">Désinstaller Gardien</h2></summary>
+        <p>Dans le Terminal, dans cet ordre. La première ligne ne sert que si vous avez installé le réglage des ventilateurs.</p>
+        <div class="code code--bloc"><code>gardien ventilateurs desinstaller
+gardien service desactiver
+gardien barre desactiver
+rm -rf /Applications/Gardien.app ~/.gardien
+sudo rm /usr/local/bin/gardien</code><button class="code__copier" type="button" aria-label="Copier les commandes"><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg></button></div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- 9. Pied de page -->
+<footer class="pied">
+  <div class="largeur pied__grille">
+    <div class="pied__marque">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <div>
+        <p><strong>Gardien</strong>, par itsj2D</p>
+        <p class="petit">© 2026 itsj2D. Tous droits réservés.</p>
+      </div>
+    </div>
+    <nav class="pied__liens" aria-label="Liens">
+      <a href="https://github.com/itsj2D/gardien"><svg class="icone" aria-hidden="true"><use href="#i-code"/></svg>Code source</a>
+      <a href="https://github.com/itsj2D/gardien/releases"><svg class="icone" aria-hidden="true"><use href="#i-liste"/></svg>Toutes les versions</a>
+      <a href="https://github.com/itsj2D/gardien/issues"><svg class="icone" aria-hidden="true"><use href="#i-signaler"/></svg>Signaler un problème</a>
+      <a href="https://github.com/itsj2D/gardien/blob/main/LICENSE"><svg class="icone" aria-hidden="true"><use href="#i-sceau"/></svg>Licence</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
