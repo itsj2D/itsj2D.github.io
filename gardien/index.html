@@ -3,16 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Langue : si le navigateur n'est pas en français, et sans choix gardé, la version anglaise. Avant tout affichage. */
+(function () {
+  var choix = null;
+  try { choix = localStorage.getItem('langue'); } catch (e) {}
+  var nav = navigator.language || '';
+  if (choix === 'en' || (!choix && nav && !/^fr/i.test(nav) && !/bot|crawl|spider/i.test(navigator.userAgent))) {
+    location.replace('en/' + location.search + location.hash);
+  }
+})();
+</script>
 <title>Gardien, votre Mac sous bonne garde</title>
 <meta name="description" content="Gardien surveille le processeur, la mémoire, le stockage et la température de votre Mac, et freine les programmes trop gourmands. Depuis la barre des menus. Gratuit, par itsj2D.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://itsj2d.github.io/gardien/">
+<link rel="alternate" hreflang="fr" href="https://itsj2d.github.io/gardien/">
+<link rel="alternate" hreflang="en" href="https://itsj2d.github.io/gardien/en/">
+<link rel="alternate" hreflang="x-default" href="https://itsj2d.github.io/gardien/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gardien">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://itsj2d.github.io/gardien/">
 <meta property="og:title" content="Gardien, votre Mac sous bonne garde">
 <meta property="og:description" content="Surveille le processeur, la mémoire, le stockage et la température de votre Mac, et freine les programmes trop gourmands. Depuis la barre des menus.">
@@ -51,6 +66,7 @@
     <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
     <symbol id="i-signaler" viewBox="0 0 24 24"><path d="M12 4.5 21 19.5H3z"/><path d="M12 10.5v4M12 17.2v.3"/></symbol>
     <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+    <symbol id="i-langue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z"/></symbol>
   </defs>
 </svg>
 
@@ -67,6 +83,7 @@
       <a href="#installation">Installation</a>
       <a href="#authenticite">Authenticité</a>
     </nav>
+    <a class="langue" href="en/" hreflang="en" lang="en" data-langue="en"><svg class="icone" aria-hidden="true"><use href="#i-langue"/></svg>EN<span class="cache"> – English version</span></a>
     <a class="bouton bouton--petit" href="https://github.com/itsj2D/gardien/releases" data-pkg>
       <svg class="icone" aria-hidden="true"><use href="#i-telecharger"/></svg>Télécharger
     </a>
@@ -79,7 +96,7 @@
   <section class="heros" id="haut">
     <div class="largeur heros__texte">
       <img class="heros__logo" src="assets/logo.svg" width="112" height="112" alt="Logo de Gardien : un compteur vert, orange et rouge">
-      <p class="surtitre">Pour macOS 14 et plus · Mac Intel et puce Apple</p>
+      <p class="surtitre">Pour macOS 14 et plus · Mac Intel et puce Apple · En français ou en anglais</p>
       <h1>Votre Mac,<br> sous bonne garde.</h1>
       <p class="chapeau">Gardien surveille le processeur, la mémoire, le stockage et la température de votre Mac, et freine les programmes trop gourmands. Depuis la barre des menus.</p>
 
@@ -229,6 +246,14 @@
           <h3>Des notifications</h3>
           <p>Gardien vous prévient quand il agit, à son nom. Un clic sur la notification ouvre le Journal.</p>
         </article>
+
+        <article class="carte carte--bandeau apparait">
+          <span class="pastille pastille--indigo"><svg class="icone" aria-hidden="true"><use href="#i-langue"/></svg></span>
+          <div>
+            <h3>En français ou en anglais</h3>
+            <p>Choisissez la langue à l'installation : l'app, son menu, ses notifications et la commande <code>gardien</code>. Elle se change ensuite dans Paramètres › Général › Langue, sans réinstaller.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -283,7 +308,8 @@
           <div class="code"><code>cd ~/Downloads && shasum -a 256 -c Gardien-*.pkg.sha256</code><button class="code__copier" type="button" aria-label="Copier la commande"><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg></button></div>
         </li>
         <li class="apparait">
-          <h3>Ouvrez le paquet</h3>
+          <h3>Ouvrez le paquet et choisissez la langue</h3>
+          <p>À l'étape « Type d'installation », cochez <strong>Français</strong> ou <strong>English</strong>. La langue du Mac est cochée d'avance, même pour une mise à jour : vérifiez la case. Vos autres réglages sont conservés.</p>
           <p>Gardien est signé par itsj2D, mais il n'est pas certifié par Apple, car la certification demande un abonnement développeur payant. Si macOS refuse de l'ouvrir, allez dans <strong>Réglages Système › Confidentialité et sécurité</strong>, puis cliquez sur <strong>Ouvrir quand même</strong>.</p>
         </li>
       </ol>
@@ -333,6 +359,7 @@
           <div><dt>gardien pause 30</dt><dd>pause de 30 minutes (<code>gardien reprendre</code> pour relancer)</dd></div>
           <div><dt>gardien proteger NOM</dt><dd>ne jamais toucher à NOM</dd></div>
           <div><dt>gardien ventilateurs auto</dt><dd>ventilateurs gérés par macOS</dd></div>
+          <div><dt>gardien langue en</dt><dd>Gardien en anglais (<code>fr</code> pour revenir au français)</dd></div>
           <div><dt>gardien version</dt><dd>version, auteur et signature</dd></div>
           <div><dt>gardien aide</dt><dd>toutes les commandes</dd></div>
         </dl>

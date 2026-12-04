@@ -1,13 +1,34 @@
 /* Gardien, site vitrine. © 2026 itsj2D. Tous droits réservés.
-   Aucun traceur, aucun cookie : le seul échange est la question posée à GitHub sur la dernière version. */
+   Aucun traceur, aucun cookie : le seul échange est la question posée à GitHub sur la dernière version.
+   Un seul script pour les deux pages : la langue est lue dans <html lang>. */
 (function () {
   'use strict';
 
   var DEPOT = 'itsj2D/gardien';
   var PAGE_VERSIONS = 'https://github.com/' + DEPOT + '/releases';
-  var URL_SITE = 'https://itsj2d.github.io/gardien/';
   var doc = document.documentElement;
   doc.classList.add('js');
+
+  /* ---------- Textes, selon la langue de la page ---------- */
+  var EN = /^en/i.test(doc.lang || '');
+  var T = EN ? {
+    site: 'https://itsj2d.github.io/gardien/en/',
+    partage: 'Gardien, a watchful eye on my Mac',
+    copie: 'Copied',
+    lienCopie: 'Link copied',
+    copieImpossible: 'Couldn’t copy: select the text',
+    ficSha: 'its .sha256 file',
+    format: 'en-US', ko: ' KB', mo: ' MB'
+  } : {
+    site: 'https://itsj2d.github.io/gardien/',
+    partage: 'Gardien, pour garder mon Mac sous bonne garde',
+    copie: 'Copié',
+    lienCopie: 'Lien copié',
+    copieImpossible: 'Copie impossible : sélectionnez le texte',
+    ficSha: 'son fichier .sha256',
+    format: 'fr-FR', ko: ' Ko', mo: ' Mo'
+  };
+  var URL_SITE = T.site;
 
   var $ = function (sel, racine) { return (racine || document).querySelector(sel); };
   var $$ = function (sel, racine) { return Array.prototype.slice.call((racine || document).querySelectorAll(sel)); };
@@ -38,6 +59,45 @@
     });
   }
 
+  /* ---------- Français / anglais ----------
+     Le choix est gardé (localStorage « langue ») : la page française n'envoie plus vers l'anglais
+     si l'on a choisi le français. Les ancres ont un nom par langue : on garde la même section. */
+  var VERS_EN = { haut: 'top', contenu: 'content', apercu: 'preview', fonctions: 'features', jamais: 'never',
+                  installation: 'install', authenticite: 'authenticity', terminal: 'terminal', desinstaller: 'uninstall' };
+  var VERS_FR = {};
+  Object.keys(VERS_EN).forEach(function (k) { VERS_FR[VERS_EN[k]] = k; });
+  var VERS_AUTRE = EN ? VERS_FR : VERS_EN;   // ancre d'ici -> ancre de l'autre page
+  var DEPUIS_AUTRE = EN ? VERS_EN : VERS_FR; // ancre de l'autre page -> ancre d'ici
+  var lireAncre = function () {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+  };
+
+  // arrivée avec l'ancre de l'autre langue (#fonctions sur la page anglaise, par exemple)
+  var ancre = lireAncre();
+  if (ancre && !document.getElementById(ancre) && DEPUIS_AUTRE[ancre]) {
+    var cible = document.getElementById(DEPUIS_AUTRE[ancre]);
+    if (cible) {
+      if (history.replaceState) history.replaceState(null, '', '#' + DEPUIS_AUTRE[ancre]);
+      cible.scrollIntoView();
+    }
+  }
+
+  var liensLangue = $$('[data-langue]');
+  function majLiensLangue() {
+    var ici = lireAncre();
+    var la = ici ? (VERS_AUTRE[ici] || ici) : '';
+    liensLangue.forEach(function (a) {
+      a.href = a.getAttribute('href').split('#')[0] + (la ? '#' + la : '');
+    });
+  }
+  majLiensLangue();
+  window.addEventListener('hashchange', majLiensLangue);
+  liensLangue.forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('langue', a.getAttribute('data-langue')); } catch (e) {}
+    });
+  });
+
   /* ---------- Mac ou pas ? ---------- */
   var ua = navigator.userAgent || '';
   var estIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -49,20 +109,20 @@
     if (partager && navigator.share) {
       partager.hidden = false;
       partager.addEventListener('click', function () {
-        navigator.share({ title: 'Gardien', text: 'Gardien, pour garder mon Mac sous bonne garde', url: URL_SITE }).catch(function () {});
+        navigator.share({ title: 'Gardien', text: T.partage, url: URL_SITE }).catch(function () {});
       });
     }
   }
   $$('[data-copier-lien]').forEach(function (bouton) {
     bouton.addEventListener('click', function () {
-      copier(URL_SITE).then(function () { annoncer('Lien copié'); }, function () { annoncer(URL_SITE); });
+      copier(URL_SITE).then(function () { annoncer(T.lienCopie); }, function () { annoncer(URL_SITE); });
     });
   });
 
   /* ---------- Dernière version, chez GitHub (pré-versions comprises) ---------- */
   var fmtTaille = function (octets) {
-    var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
-    return octets < 1e6 ? nf.format(Math.round(octets / 1e3)) + ' Ko' : nf.format(octets / 1e6) + ' Mo';
+    var nf = new Intl.NumberFormat(T.format, { maximumFractionDigits: 1 });
+    return octets < 1e6 ? nf.format(Math.round(octets / 1e3)) + T.ko : nf.format(octets / 1e6) + T.mo;
   };
 
   function afficherVersion(v) {
@@ -72,7 +132,7 @@
     $$('[data-taille]').forEach(function (el) { el.textContent = v.taille ? fmtTaille(v.taille) : ''; });
     $$('[data-preliminaire]').forEach(function (el) { el.hidden = !v.preliminaire; });
     $$('[data-nom-pkg]').forEach(function (el) { el.textContent = v.nomPkg; });
-    $$('[data-nom-sha]').forEach(function (el) { el.textContent = v.nomSha || 'son fichier .sha256'; });
+    $$('[data-nom-sha]').forEach(function (el) { el.textContent = v.nomSha || T.ficSha; });
   }
 
   function lireVersion(liste) {
@@ -145,9 +205,9 @@
       var code = $('code', bouton.parentNode);
       copier(code.textContent).then(function () {
         bouton.classList.add('copie');
-        annoncer('Copié');
+        annoncer(T.copie);
         setTimeout(function () { bouton.classList.remove('copie'); }, 1600);
-      }, function () { annoncer('Copie impossible : sélectionnez le texte'); });
+      }, function () { annoncer(T.copieImpossible); });
     });
   });
 
